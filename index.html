@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tu Norte, Tu Futuro — Diagnóstico Vocacional y Profesional</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías Editoriales: Newsreader (Serif) + Plus Jakarta Sans (Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            papel: '#FAF9F6',
+            tinta: '#18181B',
+            pizarra: '#52525B',
+            borde: '#E4E4E7',
+            bosque: {
+              DEFAULT: '#1B4332',
+              hover: '#143225',
+              claro: '#ECF3EF',
+              medio: '#2D6A4F'
+            },
+            terracota: {
+              DEFAULT: '#B45309',
+              claro: '#FEF3C7',
+              borde: '#FDE68A'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #18181B;
+    }
+    .fade-in {
+      animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .shake-subtle {
+      animation: shakeSubtle 0.35s ease-in-out;
+    }
+    @keyframes shakeSubtle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-papel text-tinta font-sans antialiased min-h-screen flex flex-col selection:bg-bosque-claro selection:text-bosque">
+
+  <!-- Encabezado Editorial Sobrio -->
+  <header class="bg-papel/95 backdrop-blur-sm border-b border-borde sticky top-0 z-30 no-print">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between">
+      <button type="button" onclick="resetToHome()" class="flex items-center gap-3 text-left group focus:outline-none">
+        <!-- Marca Geométrica Minimalista (Meridiano / Rosa de los vientos) -->
+        <div class="w-8 h-8 border border-tinta bg-white flex items-center justify-center text-bosque transition-colors group-hover:bg-bosque group-hover:text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="2" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <polygon points="12 5 14.5 12 12 19 9.5 12 12 5" fill="currentColor"></polygon>
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif font-semibold text-tinta tracking-tight text-lg sm:text-xl block leading-none">
+            Tu Norte, Tu Futuro
+          </span>
+          <span class="text-[11px] font-medium text-pizarra tracking-wide block mt-0.5">
+            Donde tus habilidades encuentran dirección real
+          </span>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-4">
+        <span class="hidden md:inline-block text-xs font-medium text-pizarra border-r border-borde pr-4">
+          Acceso libre • Sin captura de datos
+        </span>
+        <button type="button" id="headerRestartBtn" onclick="resetToHome()"
+          class="hidden text-xs font-semibold text-tinta hover:text-bosque border border-borde bg-white px-3 py-1.5 rounded-md transition-colors">
+          Volver al inicio
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notificación Discreta -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div class="bg-tinta text-white px-4 py-3 rounded-md shadow-md flex items-center gap-2.5 text-xs sm:text-sm font-medium border border-zinc-700">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+      <span id="toastMessage">Acción completada</span>
+    </div>
+  </div>
+
+  <!-- Contenedor Principal -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 py-8 sm:py-12">
+
+    <!-- =========================================================
+         PANTALLA 1: PORTADA EDITORIAL Y CONFIGURACIÓN
+    ========================================================= -->
+    <section id="screen-home" class="fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        
+        <!-- Columna Editorial Izquierda (7 cols) -->
+        <div class="lg:col-span-7 pt-1">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-bosque mb-4">
+            <span class="w-6 h-[1px] bg-bosque"></span>
+            Diagnóstico Vocacional y Profesional • México
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[52px] font-normal text-tinta tracking-tight leading-[1.1] mb-5">
+            Donde tus habilidades encuentran <em class="italic text-bosque">dirección real.</em>
+          </h1>
+
+          <p class="text-base sm:text-lg text-pizarra leading-relaxed mb-8 max-w-2xl">
+            Una herramienta práctica para identificar tus fortalezas naturales mediante 19 situaciones reales y contrastarlas con la oferta educativa verificada en tu región, sin formularios de registro ni muros de pago.
+          </p>
+
+          <!-- Tres Pilares Metodológicos -->
+          <div class="border-t border-borde pt-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div>
+              <span class="text-xs font-bold text-bosque block mb-1">01. Criterio situado</span>
+              <p class="text-xs text-pizarra leading-relaxed">
+                Preguntas basadas en decisiones y tareas concretas, no en afirmaciones abstractas.
+              </p>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-bosque block mb-1">02. Dos trayectorias</span>
+              <p class="text-xs text-pizarra leading-relaxed">
+                Reactivos diferenciados para quienes eligen primera carrera o buscan cambiar de rumbo.
+              </p>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-bosque block mb-1">03. Oferta local</span>
+              <p class="text-xs text-pizarra leading-relaxed">
+                Resultados vinculados a instituciones públicas y privadas de tu estado o modalidad en línea.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna de Configuración Derecha (5 cols) -->
+        <div class="lg:col-span-5 bg-white border border-borde rounded-lg p-6 sm:p-7">
+          <div class="border-b border-borde pb-4 mb-5">
+            <h2 class="font-serif text-2xl text-tinta font-medium">Configurar diagnóstico</h2>
+            <p class="text-xs text-pizarra mt-1">Selecciona tu etapa actual y tu entidad federativa.</p>
+          </div>
+
+          <!-- Paso 1: Trayectoria -->
+          <div class="mb-6">
+            <label class="block text-xs font-bold uppercase tracking-wider text-tinta mb-2.5">
+              1. Trayectoria a evaluar
+            </label>
+            <div class="space-y-2.5">
+              <button type="button" onclick="selectProfile('estudiante')" id="btn-profile-estudiante"
+                class="w-full text-left p-4 rounded-md border border-bosque bg-bosque-claro/50 transition-colors focus:outline-none">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-semibold text-sm text-tinta">Primera carrera</span>
+                  <span id="radio-estudiante" class="w-4 h-4 rounded-full border-4 border-bosque bg-white"></span>
+                </div>
+                <p class="text-xs text-pizarra leading-snug">
+                  Estudiantes de bachillerato o preparatoria. 19 preguntas sobre proyectos, aprendizaje y retos prácticos.
+                </p>
+              </button>
+
+              <button type="button" onclick="selectProfile('reorientacion')" id="btn-profile-reorientacion"
+                class="w-full text-left p-4 rounded-md border border-borde hover:border-zinc-400 bg-white transition-colors focus:outline-none">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-semibold text-sm text-tinta">Cambio de rumbo</span>
+                  <span id="radio-reorientacion" class="w-4 h-4 rounded-full border border-zinc-400 bg-white"></span>
+                </div>
+                <p class="text-xs text-pizarra leading-snug">
+                  Reorientación laboral o profesional. 19 preguntas sobre dinámicas de trabajo, autonomía y prioridades.
+                </p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Paso 2: Selector de Región (Sin valor predeterminado) -->
+          <div class="mb-6" id="regionFieldWrapper">
+            <label for="regionSelect" class="block text-xs font-bold uppercase tracking-wider text-tinta mb-2">
+              2. Región u oferta educativa
+            </label>
+            <div class="relative">
+              <select id="regionSelect" onchange="updateRegion(this.value)"
+                class="w-full appearance-none bg-papel border border-borde hover:border-zinc-400 focus:border-bosque focus:bg-white rounded-md px-3.5 py-3 pr-10 text-sm font-medium text-tinta transition-colors focus:outline-none cursor-pointer">
+                <option value="" selected disabled>Seleccionar...</option>
+                <option value="laguna">Coahuila / Comarca Lagunera</option>
+                <option value="nl">Nuevo León</option>
+                <option value="cdmx">Ciudad de México</option>
+                <option value="jalisco">Jalisco</option>
+                <option value="edomex">Estado de México</option>
+                <option value="queretaro">Querétaro</option>
+                <option value="guanajuato">Guanajuato</option>
+                <option value="puebla">Puebla</option>
+                <option value="online">Modalidad En Línea / Nacional</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-pizarra">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
+            <!-- Indicación sutil si intenta iniciar sin elegir región -->
+            <p id="regionValidationMsg" class="hidden text-xs font-medium text-terracota mt-2 flex items-center gap-1.5">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-terracota"></span>
+              Por favor, selecciona una región o modalidad en línea para continuar.
+            </p>
+          </div>
+
+          <!-- Botón Principal -->
+          <button type="button" onclick="startQuiz()"
+            class="w-full py-3.5 px-5 rounded-md bg-bosque hover:bg-bosque-hover text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 focus:outline-none">
+            <span>Iniciar cuestionario (19 preguntas)</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+
+          <p class="text-[11px] text-pizarra text-center mt-3.5">
+            Tiempo estimado: 3 a 4 minutos • Resultado inmediato al concluir
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2: CUESTIONARIO DE 19 REACTIVOS
+    ========================================================= -->
+    <section id="screen-quiz" class="hidden max-w-2xl mx-auto">
+      <!-- Indicador de Progreso Sobrio -->
+      <div class="mb-6">
+        <div class="flex items-baseline justify-between mb-2">
+          <div class="flex items-center gap-2.5">
+            <span id="quizProgressText" class="text-xs font-bold uppercase tracking-wider text-tinta">
+              Pregunta 1 de 19
+            </span>
+            <span class="text-zinc-300">|</span>
+            <span id="questionBankLabel" class="text-xs font-medium text-bosque">
+              Primera carrera
+            </span>
+          </div>
+          <span id="quizPercentText" class="text-xs font-semibold text-pizarra tabular-nums">5%</span>
+        </div>
+        <div class="w-full h-1.5 bg-zinc-200 overflow-hidden">
+          <div id="quizProgressBar" class="h-full bg-bosque transition-all duration-300" style="width: 5.26%"></div>
+        </div>
+      </div>
+
+      <!-- Pliego de Pregunta -->
+      <div id="questionCard" class="bg-white border border-borde rounded-lg p-6 sm:p-9 fade-in">
+        <div class="mb-4">
+          <span id="questionDimensionTag" class="inline-block text-[11px] font-semibold uppercase tracking-widest text-terracota">
+            Situación práctica
+          </span>
+        </div>
+
+        <h2 id="questionTitle" class="font-serif text-2xl sm:text-[28px] font-normal text-tinta leading-snug mb-2.5">
+          Cargando reactivo...
+        </h2>
+        <p id="questionContext" class="text-xs sm:text-sm text-pizarra mb-7 leading-relaxed">
+          Selecciona la respuesta que mejor refleje tu forma habitual de actuar.
+        </p>
+
+        <!-- Opciones de Respuesta -->
+        <div id="answerOptions" class="space-y-3">
+          <!-- Renderizado dinámico -->
+        </div>
+
+        <!-- Pie del Pliego -->
+        <div class="mt-8 pt-5 border-t border-borde flex items-center justify-between">
+          <button type="button" id="prevQuestionBtn" onclick="prevQuestion()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold text-pizarra hover:text-tinta hover:bg-papel disabled:opacity-35 disabled:pointer-events-none transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Pregunta anterior
+          </button>
+
+          <button type="button" onclick="resetToHome()"
+            class="text-xs font-medium text-pizarra hover:text-tinta underline underline-offset-4 transition-colors">
+            Cancelar y volver
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 3: REPORTE EJECUTIVO DE RESULTADOS
+    ========================================================= -->
+    <section id="screen-results" class="hidden fade-in space-y-8">
+      
+      <!-- Encabezado del Diagnóstico -->
+      <div class="bg-white border border-borde rounded-lg p-6 sm:p-9">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-borde">
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-bosque">
+            <span class="w-2 h-2 bg-bosque"></span>
+            Diagnóstico de Orientación Completado
+          </div>
+          <span id="resultModeBadge" class="text-xs font-medium text-pizarra bg-papel border border-borde px-3 py-1 rounded-md">
+            Trayectoria: Primera carrera
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8">
+            <p class="text-xs font-semibold uppercase tracking-wider text-pizarra mb-1.5">
+              Dimensión dominante identificada
+            </p>
+            <h1 id="primaryAreaTitle" class="font-serif text-3xl sm:text-4xl text-tinta font-normal tracking-tight mb-2">
+              Analítico y Tecnológico
+            </h1>
+            <p id="secondaryAreaSubtitle" class="text-sm font-semibold text-terracota mb-4">
+              Con perfil secundario en: Gestión y Negocios
+            </p>
+            <p id="primaryAreaDescription" class="text-sm sm:text-base text-pizarra leading-relaxed">
+              Descripción de perfil...
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 bg-papel border border-borde rounded-md p-4 sm:p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-tinta block mb-2">
+              Entorno ideal de desarrollo
+            </span>
+            <p id="idealEnvironmentText" class="text-xs sm:text-sm text-pizarra leading-relaxed">
+              Espacios estructurados con problemas complejos donde la evidencia y la tecnología permiten optimizar procesos.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desglose Cuantitativo + Fortalezas Clave -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Barras Horizontales Sobrias (7 cols) -->
+        <div class="lg:col-span-7 bg-white border border-borde rounded-lg p-6 sm:p-7">
+          <div class="border-b border-borde pb-4 mb-5">
+            <h2 class="font-serif text-xl sm:text-2xl text-tinta font-normal">Distribución de afinidad</h2>
+            <p class="text-xs text-pizarra mt-0.5">Ponderación porcentual obtenida en las 5 áreas evaluadas</p>
+          </div>
+          <div id="dimensionsChart" class="space-y-4">
+            <!-- Barras generadas dinámicamente -->
+          </div>
+        </div>
+
+        <!-- Fortalezas Clave (5 cols) -->
+        <div class="lg:col-span-5 bg-white border border-borde rounded-lg p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="border-b border-borde pb-4 mb-5">
+              <h2 class="font-serif text-xl sm:text-2xl text-tinta font-normal">Fortalezas clave</h2>
+              <p class="text-xs text-pizarra mt-0.5">Capacidades naturales detectadas en tus elecciones</p>
+            </div>
+            <ul id="strengthsList" class="space-y-3">
+              <!-- Lista dinámica -->
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-borde text-xs text-pizarra leading-relaxed">
+            <strong class="text-tinta">Nota de lectura:</strong> La combinación de tu dimensión principal (#1) con tu complemento (#2) suele señalar nichos profesionales de alta diferenciación.
+          </div>
+        </div>
+      </div>
+
+      <!-- Rutas Formativas Recomendadas -->
+      <div class="bg-white border border-borde rounded-lg p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-6 border-b border-borde">
+          <div>
+            <h2 id="recommendedPathsTitle" class="font-serif text-2xl sm:text-3xl text-tinta font-normal">
+              Rutas formativas sugeridas
+            </h2>
+            <p id="recommendedPathsSubtitle" class="text-xs sm:text-sm text-pizarra mt-1">
+              Opciones alineadas a tu perfil dominante y secundario
+            </p>
+          </div>
+
+          <!-- Selector de enfoque en resultados -->
+          <div class="inline-flex border border-borde bg-papel p-1 rounded-md self-start sm:self-auto no-print">
+            <button type="button" onclick="switchResultPathView('estudiante')" id="tab-res-estudiante"
+              class="px-3 py-1.5 rounded text-xs font-semibold transition-colors bg-white text-tinta border border-borde">
+              Primera carrera
+            </button>
+            <button type="button" onclick="switchResultPathView('reorientacion')" id="tab-res-reorientacion"
+              class="px-3 py-1.5 rounded text-xs font-semibold transition-colors text-pizarra hover:text-tinta">
+              Cambio de rumbo
+            </button>
+          </div>
+        </div>
+
+        <div id="recommendedCareersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Tarjetas dinámicas -->
+        </div>
+      </div>
+
+      <!-- Oferta Educativa Verificada por Región -->
+      <div class="bg-white border border-bosque/40 rounded-lg p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 mb-6 border-b border-borde">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-bosque block mb-1">
+              Directorio Regional
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl text-tinta font-normal">
+              Instituciones y oferta en tu región
+            </h2>
+            <p class="text-xs sm:text-sm text-pizarra mt-1">
+              Opciones públicas y privadas ordenadas según afinidad con tu diagnóstico.
+            </p>
+          </div>
+
+          <div class="w-full md:w-72 no-print">
+            <label for="resultRegionSelect" class="block text-[11px] font-bold uppercase tracking-wider text-pizarra mb-1.5">
+              Región consultada:
+            </label>
+            <div class="relative">
+              <select id="resultRegionSelect" onchange="changeResultRegion(this.value)"
+                class="w-full appearance-none bg-papel border border-borde hover:border-zinc-400 focus:border-bosque rounded-md px-3.5 py-2.5 pr-9 text-xs sm:text-sm font-semibold text-tinta focus:outline-none cursor-pointer">
+                <option value="laguna">Coahuila / Comarca Lagunera</option>
+                <option value="nl">Nuevo León</option>
+                <option value="cdmx">Ciudad de México</option>
+                <option value="jalisco">Jalisco</option>
+                <option value="edomex">Estado de México</option>
+                <option value="queretaro">Querétaro</option>
+                <option value="guanajuato">Guanajuato</option>
+                <option value="puebla">Puebla</option>
+                <option value="online">Modalidad En Línea / Nacional</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-pizarra">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="regionalInstitutionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Instituciones dinámicas -->
+        </div>
+      </div>
+
+      <!-- Barra de Exportación y Reinicio -->
+      <div class="bg-white border border-borde rounded-lg p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
+        <div class="text-center sm:text-left">
+          <h3 class="font-semibold text-tinta text-sm">Conservar reporte de diagnóstico</h3>
+          <p class="text-xs text-pizarra mt-0.5">Tus respuestas no se almacenan en servidores externos. Exporta tu resumen antes de cerrar.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5 w-full sm:w-auto">
+          <button type="button" onclick="copyResultsSummary()"
+            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-papel hover:bg-zinc-100 text-tinta border border-borde font-semibold text-xs transition-colors">
+            <svg class="w-3.5 h-3.5 text-bosque" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="1" ry="1"></rect>
+              <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+            </svg>
+            Copiar texto
+          </button>
+
+          <button type="button" onclick="downloadResultsFile()"
+            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-bosque hover:bg-bosque-hover text-white font-semibold text-xs transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Descargar (.txt)
+          </button>
+
+          <button type="button" onclick="resetToHome()"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-tinta hover:bg-zinc-800 text-white font-semibold text-xs transition-colors">
+            Reiniciar diagnóstico
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Pie de Página Editorial -->
+  <footer class="border-t border-borde bg-papel mt-auto py-6 no-print">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-pizarra">
+      <p class="font-medium text-tinta">
+        Tu Norte, Tu Futuro — Donde tus habilidades encuentran dirección real.
+      </p>
+      <p>
+        Orientación gratuita • Sin registro • Oferta educativa referencial en México
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       LÓGICA DE EVALUACIÓN Y BASE DE CONOCIMIENTO REGIONAL
+  ========================================================= -->
+  <script>
+    /**
+     * Estado central de la aplicación
+     */
+    const appState = {
+      profile: 'estudiante',       // 'estudiante' | 'reorientacion'
+      resultPathView: 'estudiante', // 'estudiante' | 'reorientacion'
+      region: '',                  // Inicia vacío para forzar selección explícita
+      currentQuestionIndex: 0,
+      answers: new Array(19).fill(null),
+      advanceTimer: null
+    };
+
+    /**
+     * Definición de las 5 Dimensiones Vocacionales
+     */
+    const DIMENSIONS = {
+      analitico: {
+        id: 'analitico',
+        name: 'Analítico y Tecnológico',
+        shortName: 'Analítico y Tech',
+        barColor: 'bg-bosque',
+        badgeStyle: 'bg-bosque-claro text-bosque border-bosque/20',
+        description: 'Posees facilidad para detectar patrones, descomponer problemas complejos mediante lógica, trabajar con datos o sistemas digitales y optimizar procesos basándote en evidencia.',
+        environment: 'Equipos técnicos, laboratorios de datos, desarrollo de software o áreas de planeación donde el rigor analítico y la resolución estructurada son clave.',
+        strengths: [
+          'Pensamiento lógico, sistémico y descomposición de problemas complejos',
+          'Facilidad para dominar herramientas digitales, programación o análisis cuantitativo',
+          'Toma de decisiones sustentada en evidencia, métricas y verificación',
+          'Atención al detalle técnico y mejora continua de procesos'
+        ],
+        studentCareers: [
+          { title: 'Ingeniería en Sistemas Computacionales / Software', area: 'Tecnología', desc: 'Arquitectura de software, desarrollo de plataformas e inteligencia artificial.' },
+          { title: 'Ciencia de Datos e Inteligencia de Negocios', area: 'Análisis', desc: 'Modelado estadístico, analítica predictiva y automatización de datos.' },
+          { title: 'Ingeniería Industrial y de Sistemas', area: 'Optimización', desc: 'Eficiencia operativa, control de calidad, logística y analítica industrial.' },
+          { title: 'Actuaría / Matemáticas Aplicadas', area: 'Cuantitativo', desc: 'Evaluación de riesgos financieros, modelos matemáticos y economía aplicada.' }
+        ],
+        reorientCareers: [
+          { title: 'Analista de Datos (Data Analytics & BI)', area: 'Reconversión (4-8 meses)', desc: 'SQL, Python y Power BI/Tableau para convertir datos operativos en decisiones.' },
+          { title: 'Desarrollo Web Full-Stack / Cloud', area: 'Especialización Tech', desc: 'Construcción de aplicaciones web modernas y arquitectura en la nube.' },
+          { title: 'Ciberseguridad y Auditoría TI', area: 'Alta Demanda', desc: 'Protección de infraestructura digital, gestión de riesgos y cumplimiento.' },
+          { title: 'Ingeniería Industrial Ejecutiva', area: 'Licenciatura Flexible', desc: 'Titulación orientada a perfiles con experiencia previa en planta u operación.' }
+        ]
+      },
+      gestion: {
+        id: 'gestion',
+        name: 'Gestión y Negocios',
+        shortName: 'Gestión y Negocios',
+        barColor: 'bg-zinc-800',
+        badgeStyle: 'bg-zinc-100 text-zinc-800 border-zinc-300',
+        description: 'Destacas organizando recursos, coordinando equipos hacia objetivos claros, negociando acuerdos y detectando oportunidades estratégicas o comerciales para consolidar proyectos.',
+        environment: 'Organizaciones dinámicas, dirección de proyectos, operaciones comerciales o emprendimientos donde se requiere liderazgo, coordinación y toma de decisiones.',
+        strengths: [
+          'Visión estratégica, planeación y alineación de equipos multidisciplinarios',
+          'Habilidad para negociar, priorizar recursos y sostener resultados bajo presión',
+          'Criterio financiero, comercial y orientación a la viabilidad',
+          'Gestión de tiempos, presupuestos y cadenas de suministro'
+        ],
+        studentCareers: [
+          { title: 'Licenciatura en Administración y Estrategia de Negocios', area: 'Dirección', desc: 'Gestión corporativa, planeación financiera y desarrollo organizacional.' },
+          { title: 'Ingeniería en Gestión Empresarial', area: 'Industria y Negocios', desc: 'Integración entre procesos productivos, calidad y administración.' },
+          { title: 'Negocios Internacionales y Logística', area: 'Comercio Global', desc: 'Cadenas de suministro, importación/exportación y comercio exterior.' },
+          { title: 'Contaduría Pública y Finanzas', area: 'Finanzas', desc: 'Estrategia fiscal, auditoría, inversiones y control financiero.' }
+        ],
+        reorientCareers: [
+          { title: 'Gestión de Proyectos (PMP / Agile & Scrum)', area: 'Certificación Clave', desc: 'Dirección de proyectos complejos en tecnología, manufactura o servicios.' },
+          { title: 'Especialidad en Cadena de Suministro y Compras', area: 'Alta Empleabilidad', desc: 'Planeación de demanda, inventarios y operaciones logísticas.' },
+          { title: 'Licenciatura Ejecutiva en Administración / Finanzas', area: 'Modalidad Flexible', desc: 'Formación universitaria compatible con jornada laboral.' },
+          { title: 'Desarrollo Comercial y Estrategia B2B', area: 'Crecimiento Directo', desc: 'Gestión de cuentas clave, expansión de mercado y liderazgo comercial.' }
+        ]
+      },
+      creativo: {
+        id: 'creativo',
+        name: 'Creativo y Diseño',
+        shortName: 'Creativo y Diseño',
+        barColor: 'bg-bosque-medio',
+        badgeStyle: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+        description: 'Tienes sensibilidad visual, originalidad y facilidad para traducir conceptos complejos en experiencias digitales, identidad gráfica, espacios o narrativas que conectan con las personas.',
+        environment: 'Estudios de diseño, equipos de producto digital, agencias de comunicación o departamentos de innovación donde se valora la propuesta conceptual y estética.',
+        strengths: [
+          'Pensamiento lateral y generación de propuestas originales',
+          'Comunicación visual, narrativa y diseño centrado en el usuario',
+          'Capacidad para conceptualizar marcas, interfaces o espacios funcionales',
+          'Criterio estético y claridad para sintetizar mensajes complejos'
+        ],
+        studentCareers: [
+          { title: 'Diseño Gráfico / Comunicación Visual y Digital', area: 'Diseño', desc: 'Identidad de marca, dirección de arte, tipografía y medios interactivos.' },
+          { title: 'Arquitectura y Diseño de Interiores', area: 'Espacios', desc: 'Diseño arquitectónico sostenible, urbanismo y habitabilidad.' },
+          { title: 'Mercadotecnia Digital y Comunicación', area: 'Estrategia y Medios', desc: 'Posicionamiento de marca, estrategia de contenidos y comportamiento del consumidor.' },
+          { title: 'Diseño Industrial / Innovación de Productos', area: 'Producto', desc: 'Desarrollo funcional y estético de objetos, mobiliario y prototipos.' }
+        ],
+        reorientCareers: [
+          { title: 'Diseño UX/UI (Experiencia e Interfaz de Usuario)', area: 'Producto Digital', desc: 'Investigación de usuarios y diseño de aplicaciones y plataformas digitales.' },
+          { title: 'Estrategia de Contenidos y Marketing Digital', area: 'Alta Demanda', desc: 'Narrativa de marca, pauta digital, analítica creativa y posicionamiento.' },
+          { title: 'Producción Multimedia y Dirección Audiovisual', area: 'Estudio / Independiente', desc: 'Video corporativo, motion graphics y comunicación visual multiplataforma.' },
+          { title: 'Diseño de Espacios Comerciales y Visual Merchandising', area: 'Especialización', desc: 'Interiorismo aplicado a comercio, oficinas y experiencias presenciales.' }
+        ]
+      },
+      social: {
+        id: 'social',
+        name: 'Social y Salud',
+        shortName: 'Social y Salud',
+        barColor: 'bg-terracota',
+        badgeStyle: 'bg-amber-50 text-amber-900 border-amber-200',
+        description: 'Tu mayor fortaleza reside en comprender a las personas, escuchar con empatía, enseñar, cuidar el bienestar físico o mental y generar impacto positivo en tu entorno.',
+        environment: 'Instituciones de salud, centros educativos, áreas de desarrollo humano, consultoría organizacional o proyectos de impacto comunitario.',
+        strengths: [
+          'Escucha activa, empatía genuina e inteligencia interpersonal',
+          'Vocación de acompañamiento, cuidado y desarrollo del potencial humano',
+          'Claridad pedagógica para explicar, capacitar y guiar procesos de aprendizaje',
+          'Compromiso ético con la salud, la justicia y el bienestar colectivo'
+        ],
+        studentCareers: [
+          { title: 'Medicina / Enfermería / Nutrición', area: 'Ciencias de la Salud', desc: 'Atención clínica, prevención, cuidado integral y salud pública.' },
+          { title: 'Psicología (Clínica, Educativa u Organizacional)', area: 'Conducta Humana', desc: 'Salud mental, acompañamiento terapéutico y desarrollo de talento.' },
+          { title: 'Ciencias de la Educación / Pedagogía', area: 'Educación', desc: 'Docencia, diseño curricular e innovación en metodologías de aprendizaje.' },
+          { title: 'Derecho / Trabajo Social y Desarrollo Comunitario', area: 'Impacto Social', desc: 'Defensa de derechos, mediación y gestión de programas sociales.' }
+        ],
+        reorientCareers: [
+          { title: 'Gestión del Talento, Cultura y Recursos Humanos', area: 'Corporativo', desc: 'Atracción de talento, capacitación interna, bienestar laboral y clima organizacional.' },
+          { title: 'Diseño Instruccional y Capacitación Corporativa', area: 'Educación Digital', desc: 'Creación de programas formativos, academias internas y contenidos e-learning.' },
+          { title: 'Licenciatura Ejecutiva en Psicología o Derecho', area: 'Modalidad Flexible', desc: 'Formación profesional estructurada para compatibilizar con trabajo.' },
+          { title: 'Mediación, Orientación y Consultoría de Desarrollo', area: 'Consultoría', desc: 'Acompañamiento profesional y resolución constructiva de conflictos.' }
+        ]
+      },
+      tecnico: {
+        id: 'tecnico',
+        name: 'Técnico y Práctico',
+        shortName: 'Técnico y Práctico',
+        barColor: 'bg-stone-600',
+        badgeStyle: 'bg-stone-100 text-stone-800 border-stone-300',
+        description: 'Aprendes ejecutando. Tienes destreza práctica para comprender cómo funcionan máquinas, instalaciones, energía o procesos de manufactura y prefieres resultados tangibles.',
+        environment: 'Plantas industriales, laboratorios de ingeniería, obras de infraestructura, mantenimiento especializado o entornos de campo y operación técnica.',
+        strengths: [
+          'Comprensión mecánica, eléctrica y diagnóstico práctico de fallas en campo',
+          'Orientación a la ejecución tangible: construir, instalar, calibrar y operar',
+          'Disciplina operativa, seguridad industrial y rigor en protocolos técnicos',
+          'Capacidad de respuesta rápida ante imprevistos físicos o de equipamiento'
+        ],
+        studentCareers: [
+          { title: 'Ingeniería Mecatrónica / Robótica y Automatización', area: 'Manufactura Avanzada', desc: 'Integración de mecánica, electrónica y control automatizado en planta.' },
+          { title: 'Ingeniería Mecánica / Eléctrica / Energías Renovables', area: 'Energía e Industria', desc: 'Sistemas de potencia, mantenimiento industrial y transición energética.' },
+          { title: 'Ingeniería Civil / Construcción e Infraestructura', area: 'Infraestructura', desc: 'Diseño estructural, supervisión de obra e infraestructura urbana.' },
+          { title: 'Técnico Superior Universitario (TSU) en Mantenimiento o Procesos', area: 'Inserción Rápida (2 años)', desc: 'Formación 70% práctica con alta demanda en parques industriales.' }
+        ],
+        reorientCareers: [
+          { title: 'Automatización Industrial, PLC y Control', area: 'Especialización Técnica', desc: 'Programación de controladores y mantenimiento de líneas automatizadas.' },
+          { title: 'Técnico Superior Universitario (TSU) / Certificación CONOCER', area: 'Ruta Práctica', desc: 'Validación oficial de competencias técnicas en corto plazo.' },
+          { title: 'Seguridad Industrial, Higiene y Medio Ambiente (EHS)', area: 'Operaciones', desc: 'Normatividad, prevención de riesgos y cumplimiento en plantas y obras.' },
+          { title: 'Instalaciones Solares, Electromovilidad y Eficiencia Energética', area: 'Sector en Expansión', desc: 'Diseño e instalación de sistemas fotovoltaicos y mantenimiento eléctrico.' }
+        ]
+      }
+    };
+
+    /**
+     * BANCO 1: 19 Preguntas para PRIMERA CARRERA (Estudiantes de preparatoria / bachillerato)
+     */
+    const STUDENT_QUESTIONS = [
+      {
+        id: 1,
+        tag: 'Proyectos escolares',
+        title: 'En un proyecto escolar o feria de ciencias en equipo, ¿qué responsabilidad sueles asumir primero?',
+        context: 'Piensa en la tarea que haces con mayor soltura al armar un entregable.',
+        options: [
+          { text: 'Investigar los datos, estructurar la lógica del experimento o resolver la parte técnica.', weights: { analitico: 4, tecnico: 1 } },
+          { text: 'Organizar el calendario, repartir actividades y cuidar que el equipo entregue a tiempo.', weights: { gestion: 4 } },
+          { text: 'Diseñar las diapositivas, cartel o material visual para que el proyecto comunique bien.', weights: { creativo: 4 } },
+          { text: 'Construir el prototipo físico, armar las piezas o comprobar que funcione en la práctica.', weights: { tecnico: 4 } }
+        ]
+      },
+      {
+        id: 2,
+        tag: 'Trabajo en equipo',
+        title: 'Cuando tu equipo se detiene porque dos compañeros no coinciden en cómo avanzar, ¿cómo intervienes?',
+        context: 'Elige tu forma más natural de destrabar un desacuerdo grupal.',
+        options: [
+          { text: 'Escucho ambas posturas, busco puntos de acuerdo y ayudo a recuperar un buen ambiente.', weights: { social: 4 } },
+          { text: 'Propongo volver a la rúbrica de evaluación y definir criterios objetivos para decidir.', weights: { gestion: 3, analitico: 1 } },
+          { text: 'Sugiero una alternativa distinta que integre las mejores ideas de cada propuesta.', weights: { creativo: 3, social: 1 } },
+          { text: 'Avanzo en la parte práctica o de armado para que el proyecto no pierda ritmo.', weights: { tecnico: 2, analitico: 2 } }
+        ]
+      },
+      {
+        id: 3,
+        tag: 'Estilo de aprendizaje',
+        title: 'Al estudiar un tema complejo para una evaluación, ¿qué método te permite comprenderlo mejor?',
+        context: 'Selecciona la estrategia con la que retienes y dominas más información.',
+        options: [
+          { text: 'Elaborar esquemas visuales, mapas conceptuales o diagramas que conecten las ideas.', weights: { creativo: 3, analitico: 1 } },
+          { text: 'Resolver ejercicios prácticos, casos aplicados o probarlo directamente en taller.', weights: { tecnico: 3, analitico: 2 } },
+          { text: 'Explicárselo a un compañero o comentarlo en grupo para confirmar que quedó claro.', weights: { social: 4 } },
+          { text: 'Analizar tablas, fórmulas, reglas exactas o patrones que expliquen su funcionamiento.', weights: { analitico: 4 } }
+        ]
+      },
+      {
+        id: 4,
+        tag: 'Intereses personales',
+        title: 'En tu tiempo libre, ¿qué tipo de actividad te absorbe por horas sin que notes el paso del tiempo?',
+        context: 'Piensa en aquello que haces por iniciativa propia fuera de clase.',
+        options: [
+          { text: 'Juegos de estrategia, acertijos lógicos, programar o investigar temas a profundidad.', weights: { analitico: 4 } },
+          { text: 'Dibujar, editar video, diseñar espacios, escribir relatos o hacer fotografía.', weights: { creativo: 4 } },
+          { text: 'Reparar objetos, armar maquetas, experimentar en cocina o usar herramientas.', weights: { tecnico: 4 } },
+          { text: 'Organizar actividades con amigos, escuchar y aconsejar a otros o participar en voluntariado.', weights: { social: 2, gestion: 2 } }
+        ]
+      },
+      {
+        id: 5,
+        tag: 'Retos prácticos',
+        title: 'Falla el proyector o el equipo de cómputo minutos antes de una exposición. ¿Cuál es tu primera reacción?',
+        context: 'Elige tu respuesta habitual ante un imprevisto técnico.',
+        options: [
+          { text: 'Reviso cables, puertos, configuración o alimentación para intentar restablecerlo.', weights: { tecnico: 4 } },
+          { text: 'Activar un plan alterno: otro dispositivo, copias impresas o reorganizar el orden.', weights: { gestion: 3, analitico: 1 } },
+          { text: 'Adapto la exposición de forma dinámica y visual para sostener la atención del grupo.', weights: { creativo: 2, social: 2 } },
+          { text: 'Identifico qué causó el fallo para evitar que vuelva a ocurrir en futuras sesiones.', weights: { analitico: 3, tecnico: 1 } }
+        ]
+      },
+      {
+        id: 6,
+        tag: 'Áreas de conocimiento',
+        title: 'Entre estos bloques de materias escolares, ¿cuál disfrutas más trabajar en el día a día?',
+        context: 'Selecciona el enfoque académico con el que tienes mayor afinidad.',
+        options: [
+          { text: 'Matemáticas, informática, lógica, estadística o ciencias exactas.', weights: { analitico: 4 } },
+          { text: 'Artes visuales, diseño, comunicación, literatura o expresión gráfica.', weights: { creativo: 4 } },
+          { text: 'Biología/salud, psicología, historia o ciencias sociales y humanas.', weights: { social: 4 } },
+          { text: 'Física experimental, taller, electrónica o economía y administración.', weights: { tecnico: 2, gestion: 2 } }
+        ]
+      },
+      {
+        id: 7,
+        tag: 'Proyectos escolares',
+        title: 'Si un profesor permite elegir libremente el formato de un trabajo final, ¿cuál prefieres entregar?',
+        context: 'Piensa en qué tipo de producto disfrutas más construir.',
+        options: [
+          { text: 'Un prototipo funcional, maqueta a escala o demostración experimental.', weights: { tecnico: 4 } },
+          { text: 'Un informe riguroso respaldado con datos, gráficas y conclusiones verificables.', weights: { analitico: 4 } },
+          { text: 'Una campaña visual, pieza editorial, video documental o interfaz interactiva.', weights: { creativo: 4 } },
+          { text: 'Un plan de proyecto o modelo emprendedor con metas, costos y responsables.', weights: { gestion: 4 } }
+        ]
+      },
+      {
+        id: 8,
+        tag: 'Trabajo en equipo',
+        title: 'Al organizar un evento estudiantil o actividad escolar, ¿en qué área sientes que aportas más valor?',
+        context: 'Elige la función en la que te desempeñas con mayor naturalidad.',
+        options: [
+          { text: 'Administrar el presupuesto, permisos, proveedores y cronograma general.', weights: { gestion: 4 } },
+          { text: 'Crear la identidad gráfica, difusión y mensajes para convocar asistentes.', weights: { creativo: 3, gestion: 1 } },
+          { text: 'Recibir, orientar y atender a los participantes para asegurar una buena experiencia.', weights: { social: 4 } },
+          { text: 'Supervisar el montaje físico, sonido, mobiliario e instalaciones del espacio.', weights: { tecnico: 4 } }
+        ]
+      },
+      {
+        id: 9,
+        tag: 'Estilo de aprendizaje',
+        title: '¿Qué tipo de retroalimentación de un docente te resulta más útil para mejorar tu desempeño?',
+        context: 'Selecciona la observación que mejor aprovechas.',
+        options: [
+          { text: 'Que me indiquen con exactitud qué argumento, cálculo o dato requiere mayor rigor.', weights: { analitico: 4 } },
+          { text: 'Que me sugieran caminos creativos para darle mayor fuerza visual o conceptual.', weights: { creativo: 4 } },
+          { text: 'Que me muestren en la práctica cómo ejecutar la técnica paso a paso.', weights: { tecnico: 3, social: 1 } },
+          { text: 'Que me orienten de manera cercana sobre cómo comunicarme y desenvolverme mejor.', weights: { social: 4 } }
+        ]
+      },
+      {
+        id: 10,
+        tag: 'Intereses personales',
+        title: 'Cuando un amigo te pide que le enseñes algo que dominas bien, ¿cómo abordas la explicación?',
+        context: 'Piensa en tu manera natural de compartir conocimiento.',
+        options: [
+          { text: 'Le explico los principios lógicos y reglas base para que comprenda por qué funciona.', weights: { analitico: 3, social: 1 } },
+          { text: 'Lo acompaño con paciencia paso a paso hasta que gane confianza haciéndolo solo.', weights: { social: 4 } },
+          { text: 'Pasamos directo a la práctica para que aprenda probando desde el inicio.', weights: { tecnico: 3, social: 1 } },
+          { text: 'Le muestro ejemplos visuales, referencias claras o formas originales de aplicarlo.', weights: { creativo: 3, analitico: 1 } }
+        ]
+      },
+      {
+        id: 11,
+        tag: 'Retos prácticos',
+        title: 'Al enfrentar una tarea o actividad completamente nueva, ¿qué te brinda mayor seguridad?',
+        context: 'Elige lo que te ayuda a arrancar con firmeza.',
+        options: [
+          { text: 'Contar con un plan estructurado, etapas definidas y recursos claros.', weights: { gestion: 4 } },
+          { text: 'Investigar a fondo su funcionamiento y entender la lógica detrás del proceso.', weights: { analitico: 4 } },
+          { text: 'Experimentar directamente con materiales o herramientas y ajustar sobre la marcha.', weights: { tecnico: 3, creativo: 1 } },
+          { text: 'Dialogar con alguien que ya tenga experiencia o trabajar acompañado.', weights: { social: 4 } }
+        ]
+      },
+      {
+        id: 12,
+        tag: 'Entorno de estudio',
+        title: '¿En qué tipo de espacio físico sientes que tu concentración y productividad alcanzan su mejor nivel?',
+        context: 'Considera el ambiente donde estudias o trabajas mejor.',
+        options: [
+          { text: 'Un taller, laboratorio o espacio abierto donde pueda moverme y manipular objetos.', weights: { tecnico: 4 } },
+          { text: 'Un escritorio ordenado y silencioso con computadora para analizar sin interrupciones.', weights: { analitico: 4 } },
+          { text: 'Un estudio luminoso y visual donde pueda bocetar, pegar ideas y crear libremente.', weights: { creativo: 4 } },
+          { text: 'Una mesa de trabajo colaborativo donde pueda conversar e intercambiar ideas.', weights: { social: 3, gestion: 1 } }
+        ]
+      },
+      {
+        id: 13,
+        tag: 'Proyectos escolares',
+        title: 'Si tuvieras que analizar un problema real de tu ciudad (movilidad, salud, agua o comercio), ¿qué ángulo elegirías?',
+        context: 'Selecciona el enfoque que más despierta tu curiosidad.',
+        options: [
+          { text: 'Recopilar datos, estadísticas y mapas para medir con precisión el origen del problema.', weights: { analitico: 4 } },
+          { text: 'Entrevistar habitantes para comprender cómo afecta su salud y calidad de vida.', weights: { social: 4 } },
+          { text: 'Proponer una solución de ingeniería, infraestructura o equipamiento técnico.', weights: { tecnico: 3, analitico: 1 } },
+          { text: 'Diseñar una campaña ciudadana o iniciativa emprendedora viable para atenderlo.', weights: { creativo: 2, gestion: 2 } }
+        ]
+      },
+      {
+        id: 14,
+        tag: 'Trabajo en equipo',
+        title: 'Un integrante del equipo se retrasa en su entrega y el plazo está por vencer. ¿Cómo actúas?',
+        context: 'Elige tu reacción habitual ante un contratiempo grupal.',
+        options: [
+          { text: 'Converso con él con empatía para entender qué ocurrió y ver cómo apoyarlo.', weights: { social: 3, gestion: 1 } },
+          { text: 'Reestructuro el plan de trabajo y redistribuyo tareas para cumplir la fecha límite.', weights: { gestion: 4 } },
+          { text: 'Asumo la parte técnica o de análisis pendiente para destrabar el avance.', weights: { analitico: 2, tecnico: 2 } },
+          { text: 'Integro y edito los avances disponibles para mantener coherencia y calidad visual.', weights: { creativo: 3, gestion: 1 } }
+        ]
+      },
+      {
+        id: 15,
+        tag: 'Estilo de aprendizaje',
+        title: 'Cuando consultas un documental o tutorial técnico en internet, ¿qué aspecto capta más tu atención?',
+        context: 'Identifica qué elemento te resulta más atractivo al aprender.',
+        options: [
+          { text: 'Las herramientas, materiales y procedimientos físicos que utilizan para lograrlo.', weights: { tecnico: 3, analitico: 1 } },
+          { text: 'La narrativa visual, el ritmo de edición, la tipografía y la estética general.', weights: { creativo: 4 } },
+          { text: 'La demostración lógica, los datos y la evidencia que respaldan el método.', weights: { analitico: 4 } },
+          { text: 'La utilidad práctica para mejorar la vida de las personas o gestionar un proyecto.', weights: { social: 2, gestion: 2 } }
+        ]
+      },
+      {
+        id: 16,
+        tag: 'Intereses personales',
+        title: 'Si contaras con un fin de semana libre y materiales disponibles para desarrollar algo propio, ¿qué harías?',
+        context: 'Elige el proyecto personal que más te motivaría.',
+        options: [
+          { text: 'Diseñar una identidad visual, ilustrar, editar un cortometraje o rediseñar un espacio.', weights: { creativo: 4 } },
+          { text: 'Construir o reparar un mueble, circuito electrónico, bicicleta o sistema mecánico.', weights: { tecnico: 4 } },
+          { text: 'Estructurar un plan de negocio, evento o iniciativa con presupuesto y metas.', weights: { gestion: 4 } },
+          { text: 'Programar una herramienta, analizar una base de datos o resolver retos lógicos.', weights: { analitico: 4 } }
+        ]
+      },
+      {
+        id: 17,
+        tag: 'Criterio de elección',
+        title: 'Al evaluar opciones de carrera universitaria, ¿qué escenario buscarías evitar a toda costa?',
+        context: 'Reflexiona sobre qué tipo de rutina no encaja contigo.',
+        options: [
+          { text: 'Una formación puramente teórica sin aplicación física, taller o trabajo en campo.', weights: { tecnico: 3, gestion: 1 } },
+          { text: 'Un entorno rígido y repetitivo sin espacio para crear o proponer ideas propias.', weights: { creativo: 4 } },
+          { text: 'Una actividad aislada donde no exista trato humano ni servicio directo a personas.', weights: { social: 4 } },
+          { text: 'Un área desestructurada donde las decisiones se tomen sin datos ni planeación.', weights: { analitico: 2, gestion: 2 } }
+        ]
+      },
+      {
+        id: 18,
+        tag: 'Desarrollo profesional',
+        title: '¿Qué conjunto de competencias te gustaría consolidar durante tu educación superior?',
+        context: 'Selecciona las capacidades que más valoras adquirir.',
+        options: [
+          { text: 'Análisis de información compleja, programación y dominio de tecnología avanzada.', weights: { analitico: 4 } },
+          { text: 'Dirección de proyectos, liderazgo de equipos y estrategia financiera/comercial.', weights: { gestion: 4 } },
+          { text: 'Comunicación visual, diseño de experiencias y desarrollo de propuestas originales.', weights: { creativo: 4 } },
+          { text: 'Atención y desarrollo humano, o dominio técnico de sistemas físicos e industriales.', weights: { social: 2, tecnico: 2 } }
+        ]
+      },
+      {
+        id: 19,
+        tag: 'Proyección',
+        title: 'Al concluir tus estudios e iniciar tu vida profesional, ¿qué indicador te confirmará que elegiste bien?',
+        context: 'Último reactivo para definir tu trayectoria universitaria.',
+        options: [
+          { text: 'Resolver retos técnicos y construir soluciones tangibles que operan con precisión.', weights: { tecnico: 3, analitico: 1 } },
+          { text: 'Constatar que mi labor contribuye directamente a la salud, aprendizaje o bienestar ajeno.', weights: { social: 4 } },
+          { text: 'Dirigir iniciativas, coordinar equipos y ver crecer proyectos bien gestionados.', weights: { gestion: 4 } },
+          { text: 'Crear propuestas originales o profundizar en análisis complejos que me apasionan.', weights: { creativo: 2, analitico: 2 } }
+        ]
+      }
+    ];
+
+    /**
+     * BANCO 2: 19 Preguntas para CAMBIO DE RUMBO (Reorientación profesional / laboral)
+     */
+    const REORIENTATION_QUESTIONS = [
+      {
+        id: 1,
+        tag: 'Energía laboral',
+        title: 'En tu trayectoria laboral o actividad actual, ¿qué tipo de tareas sostienen tu energía en lugar de agotarte?',
+        context: 'Identifica las actividades donde sientes mayor fluidez.',
+        options: [
+          { text: 'Analizar información, diagnosticar fallas lógicas, investigar o estructurar datos.', weights: { analitico: 4 } },
+          { text: 'Planear objetivos, coordinar equipos, negociar acuerdos o impulsar resultados.', weights: { gestion: 4 } },
+          { text: 'Diseñar propuestas, mejorar la comunicación visual o replantear la experiencia de usuario.', weights: { creativo: 4 } },
+          { text: 'Acompañar personas, capacitar o ejecutar procesos técnicos y operativos tangibles.', weights: { social: 2, tecnico: 2 } }
+        ]
+      },
+      {
+        id: 2,
+        tag: 'Fricción cotidiana',
+        title: '¿Qué dinámica de trabajo suele generar mayor desgaste en ti con el paso de los meses?',
+        context: 'Selecciona el factor que más te motiva a buscar un cambio de rumbo.',
+        options: [
+          { text: 'La improvisación constante, objetivos ambiguos y falta de planeación clara.', weights: { gestion: 3, analitico: 1 } },
+          { text: 'El exceso de reuniones burocráticas desconectadas de la ejecución técnica o práctica.', weights: { tecnico: 3, analitico: 1 } },
+          { text: 'La rigidez de procesos donde no existe margen para diseñar o proponer mejoras creativas.', weights: { creativo: 4 } },
+          { text: 'Un entorno meramente transaccional sin vínculo humano ni impacto en las personas.', weights: { social: 4 } }
+        ]
+      },
+      {
+        id: 3,
+        tag: 'Resolución operativa',
+        title: 'Cuando ocurre un cuello de botella en la operación diaria, ¿cuál es tu forma habitual de destrabarlo?',
+        context: 'Elige tu mecanismo natural frente a problemas operativos.',
+        options: [
+          { text: 'Mido dónde se detiene el flujo, reviso registros y ajusto la lógica o herramienta.', weights: { analitico: 3, tecnico: 1 } },
+          { text: 'Reasigno prioridades, aclaro responsables y negocio tiempos para recuperar el ritmo.', weights: { gestion: 4 } },
+          { text: 'Dialogo directamente con quienes operan o reciben el servicio para alinear soluciones.', weights: { social: 3, gestion: 1 } },
+          { text: 'Propongo una alternativa más simple o distinta saliendo del procedimiento tradicional.', weights: { creativo: 3, tecnico: 1 } }
+        ]
+      },
+      {
+        id: 4,
+        tag: 'Coordinación',
+        title: 'Cuando debes alinear a colegas de distintas áreas sin autoridad jerárquica directa, ¿qué estrategia te funciona mejor?',
+        context: 'Selecciona tu estilo de influencia profesional.',
+        options: [
+          { text: 'Construir confianza, escuchar sus cargas de trabajo y facilitar acuerdos colaborativos.', weights: { social: 4 } },
+          { text: 'Presentar metas claras, tiempos definidos y cómo cada área se beneficia del resultado.', weights: { gestion: 4 } },
+          { text: 'Diseñar una guía visual, plantilla o esquema claro que facilite la ejecución.', weights: { creativo: 2, analitico: 2 } },
+          { text: 'Resolver primero los bloqueos técnicos o prácticos que detienen al resto del equipo.', weights: { tecnico: 3, analitico: 1 } }
+        ]
+      },
+      {
+        id: 5,
+        tag: 'Criterio de transición',
+        title: 'Al evaluar un giro profesional, ¿cómo equilibras la demanda del mercado con tu afinidad personal?',
+        context: 'Define qué criterio pesa más en tu siguiente etapa.',
+        options: [
+          { text: 'Busco sectores con demanda sólida donde pueda capitalizar mis fortalezas organizativas o analíticas.', weights: { gestion: 3, analitico: 2 } },
+          { text: 'Priorizo un campo donde pueda crear, diseñar o comunicar con autenticidad.', weights: { creativo: 4 } },
+          { text: 'Busco un rol con propósito humano, trato cercano y contribución al bienestar.', weights: { social: 4 } },
+          { text: 'Prefiero áreas técnicas, digitales o industriales donde la habilidad práctica sea determinante.', weights: { tecnico: 2, analitico: 2 } }
+        ]
+      },
+      {
+        id: 6,
+        tag: 'Energía laboral',
+        title: 'Si dispones de dos horas sin interrupciones ni urgencias en tu jornada, ¿en qué prefieres invertirlas?',
+        context: 'Elige la actividad que te genera mayor sensación de avance.',
+        options: [
+          { text: 'Depurar datos, automatizar reportes, analizar indicadores o aprender una herramienta.', weights: { analitico: 4 } },
+          { text: 'Revisar el avance de proyectos, ajustar presupuestos o detectar oportunidades de mejora.', weights: { gestion: 4 } },
+          { text: 'Perfeccionar presentaciones, materiales visuales, contenidos o la experiencia del cliente.', weights: { creativo: 4 } },
+          { text: 'Dar seguimiento cercano a integrantes del equipo o revisar procesos directamente en campo.', weights: { social: 2, tecnico: 2 } }
+        ]
+      },
+      {
+        id: 7,
+        tag: 'Adaptabilidad',
+        title: '¿Cómo respondes cuando la organización introduce nuevas plataformas, metodologías o cambios de rumbo?',
+        context: 'Evalúa tu relación con la transformación laboral.',
+        options: [
+          { text: 'Me adapto rápido si entiendo la arquitectura del cambio y puedo probar las herramientas.', weights: { analitico: 3, tecnico: 1 } },
+          { text: 'Asumo un rol activo ordenando la transición y traduciendo la estrategia en pasos.', weights: { gestion: 3, social: 1 } },
+          { text: 'Lo aprovecho para renovar conceptos, formatos visuales o formas de comunicar.', weights: { creativo: 4 } },
+          { text: 'Me enfoco en acompañar al equipo para reducir la incertidumbre y cuidar el clima.', weights: { social: 4 } }
+        ]
+      },
+      {
+        id: 8,
+        tag: 'Resolución operativa',
+        title: 'Ante una inconformidad seria de un cliente o usuario interno por una falla, ¿qué priorizas primero?',
+        context: 'Selecciona tu respuesta principal en situaciones críticas.',
+        options: [
+          { text: 'Escuchar con empatía, contener la molestia y restablecer una comunicación transparente.', weights: { social: 4 } },
+          { text: 'Investigar la causa raíz del error para corregir el sistema y evitar reincidencias.', weights: { analitico: 4 } },
+          { text: 'Ejecutar la reparación técnica u operativa inmediata para restablecer el servicio.', weights: { tecnico: 3, gestion: 1 } },
+          { text: 'Negociar un acuerdo viable, tiempos de respuesta y compromisos claros.', weights: { gestion: 4 } }
+        ]
+      },
+      {
+        id: 9,
+        tag: 'Coordinación',
+        title: 'En proyectos transversales donde conviven perfiles muy distintos, ¿qué función sueles desempeñar?',
+        context: 'Piensa en el puente que tiendes dentro de equipos diversos.',
+        options: [
+          { text: 'Alinear expectativas, dar seguimiento a compromisos y asegurar el cumplimiento.', weights: { gestion: 4 } },
+          { text: 'Aportar rigor analítico, validación técnica y estructura lógica al proyecto.', weights: { analitico: 3, tecnico: 1 } },
+          { text: 'Defender la claridad conceptual, estética y experiencia del usuario final.', weights: { creativo: 3, social: 1 } },
+          { text: 'Mediar diferencias y mantener la cohesión humana del grupo de trabajo.', weights: { social: 4 } }
+        ]
+      },
+      {
+        id: 10,
+        tag: 'Criterio de transición',
+        title: 'Si decides actualizar tu perfil en los próximos meses, ¿qué formato formativo se adapta mejor a tu realidad?',
+        context: 'Considera cómo combinar aprendizaje con tus responsabilidades actuales.',
+        options: [
+          { text: 'Certificaciones aplicadas, bootcamps o talleres técnicos con proyectos reales.', weights: { analitico: 2, tecnico: 2 } },
+          { text: 'Licenciatura ejecutiva, diplomado o especialidad modular en horarios flexibles.', weights: { gestion: 3, social: 1 } },
+          { text: 'Programas prácticos orientados a construir un portafolio creativo sólido.', weights: { creativo: 4 } },
+          { text: 'Formación con mentoría, estudio de casos humanos y práctica supervisada.', weights: { social: 4 } }
+        ]
+      },
+      {
+        id: 11,
+        tag: 'Energía laboral',
+        title: '¿Qué tipo de logro profesional te produce mayor satisfacción personal al terminar una etapa?',
+        context: 'Elige el resultado que más valoras en tu trabajo.',
+        options: [
+          { text: 'Haber optimizado costos, tiempos, operaciones o crecimiento comercial de un área.', weights: { gestion: 4 } },
+          { text: 'Haber ordenado información compleja o implementado un sistema que funciona con precisión.', weights: { analitico: 4 } },
+          { text: 'Haber dado forma visual, identidad o claridad comunicativa a un producto o marca.', weights: { creativo: 4 } },
+          { text: 'Haber instalado, reparado o puesto en marcha infraestructura o equipos físicos.', weights: { tecnico: 4 } }
+        ]
+      },
+      {
+        id: 12,
+        tag: 'Autonomía',
+        title: '¿Qué esquema de autonomía te permite rendir al máximo en tu siguiente paso laboral?',
+        context: 'Define el grado de independencia y colaboración que prefieres.',
+        options: [
+          { text: 'Independencia para investigar, analizar datos y resolver retos técnicos a profundidad.', weights: { analitico: 4 } },
+          { text: 'Libertad creativa para proponer conceptos, diseñar soluciones y experimentar.', weights: { creativo: 3, tecnico: 1 } },
+          { text: 'Autonomía para tomar decisiones de gestión, administrar recursos y responder por metas.', weights: { gestion: 4 } },
+          { text: 'Interacción constante con personas donde pueda orientar, capacitar o colaborar.', weights: { social: 4 } }
+        ]
+      },
+      {
+        id: 13,
+        tag: 'Resolución operativa',
+        title: 'Cuando un procedimiento habitual pierde efectividad, ¿cuál es tu primer movimiento?',
+        context: 'Selecciona cómo abordas la mejora de procesos.',
+        options: [
+          { text: 'Analizo los indicadores históricos para identificar en qué punto cayó el rendimiento.', weights: { analitico: 4 } },
+          { text: 'Consulto a quienes operan el proceso en primera línea para conocer las fricciones reales.', weights: { social: 3, tecnico: 1 } },
+          { text: 'Replanteo el flujo desde cero buscando un diseño más ágil e intuitivo.', weights: { creativo: 2, gestion: 2 } },
+          { text: 'Reordeno responsabilidades, tiempos y controles para estabilizar la ejecución.', weights: { gestion: 3, tecnico: 1 } }
+        ]
+      },
+      {
+        id: 14,
+        tag: 'Coordinación',
+        title: 'Al integrar a una persona nueva a tu equipo o área de trabajo, ¿en qué pones mayor énfasis?',
+        context: 'Elige tu prioridad al transmitir experiencia.',
+        options: [
+          { text: 'En su integración humana, comprensión de la cultura y acompañamiento cercano.', weights: { social: 4 } },
+          { text: 'En el dominio práctico de herramientas, protocolos de seguridad y operación diaria.', weights: { tecnico: 3, analitico: 1 } },
+          { text: 'En la claridad de objetivos, indicadores de éxito y prioridades del puesto.', weights: { gestion: 4 } },
+          { text: 'En el criterio general, estándares de calidad y estructura de los entregables.', weights: { analitico: 2, creativo: 2 } }
+        ]
+      },
+      {
+        id: 15,
+        tag: 'Criterio de transición',
+        title: '¿Cuál es el objetivo principal que persigues con tu reorientación profesional?',
+        context: 'Selecciona el motor central de tu búsqueda actual.',
+        options: [
+          { text: 'Acceder a roles de mayor liderazgo, gestión estratégica o proyección económica.', weights: { gestion: 4 } },
+          { text: 'Especializarme en un campo técnico, analítico o digital con alta estabilidad.', weights: { analitico: 3, tecnico: 1 } },
+          { text: 'Recuperar motivación creativa, variedad de proyectos y expresión visual/conceptual.', weights: { creativo: 4 } },
+          { text: 'Lograr mayor equilibrio y dedicarme a una labor con impacto humano directo.', weights: { social: 4 } }
+        ]
+      },
+      {
+        id: 16,
+        tag: 'Entorno laboral',
+        title: '¿En qué contexto organizacional sientes que tus capacidades tienen mayor proyección?',
+        context: 'Piensa en el ecosistema laboral donde mejor encajas.',
+        options: [
+          { text: 'Industria, manufactura, energía, infraestructura, logística u operaciones físicas.', weights: { tecnico: 4 } },
+          { text: 'Tecnología, análisis de datos, finanzas cuantitativas o planeación estructurada.', weights: { analitico: 4 } },
+          { text: 'Diseño de producto, comunicación, branding, medios o innovación creativa.', weights: { creativo: 4 } },
+          { text: 'Salud, educación, desarrollo organizacional, talento humano o consultoría social.', weights: { social: 4 } }
+        ]
+      },
+      {
+        id: 17,
+        tag: 'Toma de decisiones',
+        title: 'Frente a dos oportunidades laborales equivalentes en compensación, ¿qué factor define tu elección?',
+        context: 'Elige el criterio determinante en tu toma de decisiones.',
+        options: [
+          { text: 'La proyección de crecimiento, alcance de responsabilidades y desarrollo de negocio.', weights: { gestion: 4 } },
+          { text: 'La claridad técnica del rol, calidad de herramientas y rigor metodológico.', weights: { analitico: 3, tecnico: 1 } },
+          { text: 'El margen de innovación y libertad para diseñar propuestas originales.', weights: { creativo: 4 } },
+          { text: 'La calidad humana del liderazgo y el beneficio tangible para usuarios o comunidad.', weights: { social: 4 } }
+        ]
+      },
+      {
+        id: 18,
+        tag: 'Capitalización de habilidades',
+        title: 'Si pudieras incorporar una competencia estratégica a tu perfil en seis meses, ¿cuál elegirías?',
+        context: 'Selecciona la habilidad con mayor impacto para tu giro.',
+        options: [
+          { text: 'Analítica de datos, automatización de procesos, programación o herramientas digitales.', weights: { analitico: 4 } },
+          { text: 'Dirección de proyectos, finanzas aplicadas, negociación o gestión comercial.', weights: { gestion: 4 } },
+          { text: 'Diseño de experiencia de usuario (UX/UI), narrativa de marca o producción digital.', weights: { creativo: 4 } },
+          { text: 'Gestión del talento, diseño instruccional o certificación técnica/seguridad industrial.', weights: { social: 2, tecnico: 2 } }
+        ]
+      },
+      {
+        id: 19,
+        tag: 'Horizonte a un año',
+        title: 'Dentro de doce meses, ¿qué evidencia concreta te confirmará que tu cambio de rumbo fue acertado?',
+        context: 'Último reactivo para consolidar tu diagnóstico de reorientación.',
+        options: [
+          { text: 'Desempeñar una actividad alineada a mis intereses con menor desgaste emocional.', weights: { social: 2, creativo: 2 } },
+          { text: 'Contar con mayor claridad de rol, impacto medible en resultados y crecimiento sólido.', weights: { gestion: 3, analitico: 1 } },
+          { text: 'Dominar una especialidad técnica o práctica bien remunerada y con autonomía.', weights: { tecnico: 3, analitico: 1 } },
+          { text: 'Sentir congruencia diaria entre mis fortalezas naturales y el valor que aporto.', weights: { gestion: 1, social: 2, creativo: 1 } }
+        ]
+      }
+    ];
+
+    /**
+     * Devuelve el banco activo de 19 reactivos
+     */
+    function getActiveQuestionBank() {
+      return appState.profile === 'reorientacion' ? REORIENTATION_QUESTIONS : STUDENT_QUESTIONS;
+    }
+
+    /**
+     * Base de Datos de Oferta Educativa por Región en México
+     */
+    const REGIONAL_OFFER = {
+      laguna: {
+        regionName: 'Coahuila / Comarca Lagunera',
+        institutions: [
+          {
+            name: 'TecNM — Instituto Tecnológico de La Laguna (ITL) / Saltillo',
+            type: 'Pública Federal',
+            location: 'Torreón / Saltillo, Coah.',
+            dimensions: ['analitico', 'tecnico', 'gestion'],
+            programs: 'Ing. en Sistemas Computacionales, Mecatrónica, Industrial, Eléctrica, Electrónica y Gestión Empresarial.',
+            modality: 'Escolarizada'
+          },
+          {
+            name: 'Universidad Autónoma de Coahuila (UAdeC)',
+            type: 'Pública Estatal',
+            location: 'Torreón / Saltillo / Monclova',
+            dimensions: ['social', 'gestion', 'analitico', 'creativo'],
+            programs: 'Medicina, Enfermería, Psicología, Derecho, Contaduría, Administración, Arquitectura e Ing. Civil.',
+            modality: 'Escolarizada y Semiescolarizada'
+          },
+          {
+            name: 'Universidad Tecnológica de Torreón (UTT) / UT Coahuila',
+            type: 'Pública (Modelo 70% Práctico)',
+            location: 'Torreón / Ramos Arizpe',
+            dimensions: ['tecnico', 'analitico', 'gestion'],
+            programs: 'TSU e Ingeniería en Mecatrónica, Mantenimiento Industrial, Procesos Productivos, TI y Logística.',
+            modality: 'Intensiva / Continua'
+          },
+          {
+            name: 'Universidad Iberoamericana Torreón',
+            type: 'Privada',
+            location: 'Torreón, Coah.',
+            dimensions: ['creativo', 'social', 'gestion', 'analitico'],
+            programs: 'Diseño Gráfico, Arquitectura, Psicología, Comunicación, Derecho, Ing. Industrial e Ing. Mecánica.',
+            modality: 'Escolarizada'
+          },
+          {
+            name: 'Tecnológico de Monterrey — Campus Laguna',
+            type: 'Privada',
+            location: 'Torreón, Coah.',
+            dimensions: ['gestion', 'analitico', 'creativo', 'tecnico'],
+            programs: 'Ing. Industrial y de Sistemas, Tecnologías Computacionales, Estrategia y Transformación de Negocios, Finanzas.',
+            modality: 'Escolarizada'
+          },
+          {
+            name: 'Universidad Autónoma de La Laguna (UAL) / UVM Torreón',
+            type: 'Privada (Opciones Ejecutivas)',
+            location: 'Torreón, Coah.',
+            dimensions: ['gestion', 'social', 'creativo', 'analitico'],
+            programs: 'Licenciaturas Ejecutivas en Administración, Derecho, Psicología, Mercadotecnia, Diseño y Comunicación.',
+            modality: 'Escolarizada y Ejecutiva'
+          }
+        ]
+      },
+      nl: {
+        regionName: 'Nuevo León',
+        institutions: [
+          {
+            name: 'Universidad Autónoma de Nuevo León (UANL)',
+            type: 'Pública Estatal',
+            location: 'San Nicolás / Monterrey, N.L.',
+            dimensions: ['analitico', 'tecnico', 'social', 'gestion', 'creativo'],
+            programs: 'FIME (Software, Mecatrónica, Manufactura), FACPYA (Negocios, Contaduría), Medicina, Psicología, Arquitectura y Diseño Industrial.',
+            modality: 'Escolarizada y a Distancia'
+          },
+          {
+            name: 'TecNM — Instituto Tecnológico de Nuevo León (ITNL)',
+            type: 'Pública Federal',
+            location: 'Guadalupe, N.L.',
+            dimensions: ['analitico', 'tecnico', 'gestion'],
+            programs: 'Ing. en Sistemas Computacionales, Mecatrónica, Electromecánica, Industrial y Gestión Empresarial.',
+            modality: 'Escolarizada'
+          },
+          {
+            name: 'Tecnológico de Monterrey — Campus Monterrey',
+            type: 'Privada',
+            location: 'Monterrey, N.L.',
+            dimensions: ['analitico', 'gestion', 'creativo', 'tecnico'],
+            programs: 'Ciencia de Datos, Robótica, Negocios Internacionales, Diseño, Arquitectura y Biociencias.',
+            modality: 'Escolarizada'
+          },
+          {
+            name: 'Universidad de Monterrey (UDEM)',
+            type: 'Privada',
+            location: 'San Pedro Garza García, N.L.',
+            dimensions: ['creativo', 'social', 'gestion', 'analitico'],
+            programs: 'Diseño Gráfico, Animación y Efectos Digitales, Psicología, Medicina, Derecho y Creación de Negocios.',
+            modality: 'Escolarizada'
+          },
+          {
+            name: 'Universidad Tecnológica General Mariano Escobedo / Santa Catarina',
+            type: 'Pública (TSU + Ingeniería)',
+            location: 'Escobedo / Santa Catarina, N.L.',
+            dimensions: ['tecnico', 'analitico', 'gestion'],
+            programs: 'Mantenimiento Industrial, Automatización, Desarrollo de Software Multiplataforma y Logística Internacional.',
+            modality: 'Escolarizada y Despresurizada'
+          }
+        ]
+      },
+      cdmx: {
+        regionName: 'Ciudad de México',
+        institutions: [
+          {
+            name: 'Universidad Nacional Autónoma de México (UNAM)',
+            type: 'Pública Federal',
+            location: 'Coyoacán / Varios planteles CDMX',
+            dimensions: ['analitico', 'social', 'creativo', 'gestion', 'tecnico'],
+            programs: 'Ing. en Computación, Ciencia de Datos, Medicina, Psicología, Arquitectura, Diseño y Comunicación Visual, Administración y Derecho.',
+            modality: 'Escolarizada y SUAyED'
+          },
+          {
+            name: 'Instituto Politécnico Nacional (IPN)',
+            type: 'Pública Federal',
+            location: 'Zacatenco / Santo Tomás, CDMX',
+            dimensions: ['analitico', 'tecnico', 'gestion', 'social'],
+            programs: 'ESCOM (Sistemas/IA), UPIITA (Mecatrónica/Biónica), ESIME, ESCA (Negocios Internacionales) y Ciencias Biológicas.',
+            modality: 'Escolarizada y Polivirtual'
+          },
+          {
+            name: 'Universidad Autónoma Metropolitana (UAM)',
+            type: 'Pública Federal',
+            location: 'Azcapotzalco / Iztapalapa / Xochimilco / Cuajimalpa',
+            dimensions: ['creativo', 'analitico', 'social', 'tecnico'],
+            programs: 'Diseño de la Comunicación Gráfica, Arquitectura, Ingeniería en Computación, Psicología Social y Comunicación.',
+            modality: 'Trimestral Escolarizada'
+          },
+          {
+            name: 'ITAM / Universidad Iberoamericana CDMX',
+            type: 'Privada',
+            location: 'Álvaro Obregón, CDMX',
+            dimensions: ['gestion', 'analitico', 'creativo', 'social'],
+            programs: 'Actuaría, Ciencia de Datos, Economía, Dirección Financiera, Diseño Interactivo y Comunicación.',
+            modality: 'Escolarizada'
+          },
+          {
+            name: 'Universidad Tecnológica de México (UNITEC) / UVM CDMX',
+            type: 'Privada (Opciones Ejecutivas)',
+            location: 'Múltiples campus en CDMX',
+            dimensions: ['gestion', 'social', 'analitico', 'creativo'],
+            programs: 'Licenciaturas Ejecutivas en Mercadotecnia Digital, Administración, Psicología, Ingeniería Industrial y Sistemas.',
+            modality: 'Ejecutiva y En Línea'
+          }
+        ]
+      },
+      jalisco: {
+        regionName: 'Jalisco',
+        institutions: [
+          {
+            name: 'Universidad de Guadalajara (UDG — CUCEI, CUCEA, CUAAD, CUCS)',
+            type: 'Pública Estatal',
+            location: 'Guadalajara / Zapopan, Jal.',
+            dimensions: ['analitico', 'gestion', 'creativo', 'social', 'tecnico'],
+            programs: 'Ing. en Computación, Robótica, Administración Financiera, Diseño para la Comunicación Gráfica, Medicina y Psicología.',
+            modality: 'Escolarizada y UDGVirtual'
+          },
+          {
+            name: 'ITESO — Universidad Jesuita de Guadalajara',
+            type: 'Privada',
+            location: 'Tlaquepaque, Jal.',
+            dimensions: ['creativo', 'analitico', 'social', 'gestion'],
+            programs: 'Ing. en Sistemas Computacionales, Diseño, Comunicación y Artes Audiovisuales, Psicología y Comercio Global.',
+            modality: 'Escolarizada'
+          },
+          {
+            name: 'CETI — Centro de Enseñanza Técnica Industrial',
+            type: 'Pública Federal',
+            location: 'Guadalajara / Tonalá, Jal.',
+            dimensions: ['tecnico', 'analitico'],
+            programs: 'Ing. en Desarrollo de Software, Mecatrónica, Industrial y Tecnólogo en Electrónica y Automatización.',
+            modality: 'Escolarizada'
+          },
+          {
+            name: 'Universidad Panamericana (UP) / Tec de Monterrey Guadalajara',
+            type: 'Privada',
+            location: 'Zapopan, Jal.',
+            dimensions: ['gestion', 'analitico', 'creativo', 'social'],
+            programs: 'Ing. en Inteligencia Artificial, Animación Digital, Administración y Finanzas, Derecho y Medicina.',
+            modality: 'Escolarizada'
+          }
+        ]
+      },
+      edomex: {
+        regionName: 'Estado de México',
+        institutions: [
+          {
+            name: 'Universidad Autónoma del Estado de México (UAEMéx)',
+            type: 'Pública Estatal',
+            location: 'Toluca y Centros Universitarios Regionales',
+            dimensions: ['social', 'gestion', 'analitico', 'creativo', 'tecnico'],
+            programs: 'Medicina, Psicología, Derecho, Contaduría, Ing. en Computación, Arquitectura y Diseño Gráfico.',
+            modality: 'Escolarizada y a Distancia'
+          },
+          {
+            name: 'UNAM — FES Acatlán / Aragón / Iztacala / Cuautitlán',
+            type: 'Pública Federal',
+            location: 'Naucalpan / Nezahualcóyotl / Tlalnepantla / Cuautitlán',
+            dimensions: ['analitico', 'social', 'creativo', 'gestion', 'tecnico'],
+            programs: 'Matemáticas Aplicadas y Computación, Diseño Gráfico, Pedagogía, Psicología, Medicina, Ing. Mecánica Eléctrica.',
+            modality: 'Escolarizada y Abierta'
+          },
+          {
+            name: 'Tecnológico de Estudios Superiores de Ecatepec / Coacalco / Toluca',
+            type: 'Pública Estatal',
+            location: 'Varios municipios, EdoMéx',
+            dimensions: ['tecnico', 'analitico', 'gestion'],
+            programs: 'Ing. Informática, Mecatrónica, Industrial, Sistemas Computacionales y Gestión Empresarial.',
+            modality: 'Escolarizada y Sabatina'
+          },
+          {
+            name: 'Universidad Tecnológica Fidel Velázquez / Tecámac',
+            type: 'Pública (TSU + Ingeniería)',
+            location: 'Nicolás Romero / Tecámac, EdoMéx',
+            dimensions: ['tecnico', 'gestion', 'analitico'],
+            programs: 'TSU e Ing. en Mantenimiento Industrial, Desarrollo de Software, Logística y Administración.',
+            modality: 'Escolarizada y Ejecutiva'
+          }
+        ]
+      },
+      queretaro: {
+        regionName: 'Querétaro',
+        institutions: [
+          {
+            name: 'Universidad Autónoma de Querétaro (UAQ)',
+            type: 'Pública Estatal',
+            location: 'Santiago de Querétaro / San Juan del Río',
+            dimensions: ['social', 'analitico', 'creativo', 'gestion', 'tecnico'],
+            programs: 'Ing. en Software, Automatización, Medicina, Psicología, Diseño y Comunicación Visual, Derecho y Negocios.',
+            modality: 'Escolarizada y Virtual'
+          },
+          {
+            name: 'TecNM — Instituto Tecnológico de Querétaro (ITQ)',
+            type: 'Pública Federal',
+            location: 'Querétaro, Qro.',
+            dimensions: ['tecnico', 'analitico', 'gestion'],
+            programs: 'Ing. Mecatrónica, Industrial, Sistemas Computacionales, Mecánica, Eléctrica y Arquitectura.',
+            modality: 'Escolarizada'
+          },
+          {
+            name: 'Universidad Aeronáutica en Querétaro (UNAQ)',
+            type: 'Pública Especializada',
+            location: 'Colón, Qro.',
+            dimensions: ['tecnico', 'analitico'],
+            programs: 'TSU e Ingeniería Aeronáutica en Manufactura, Diseño Mecánico Aeronáutico y Electrónica.',
+            modality: 'Escolarizada'
+          },
+          {
+            name: 'Universidad Anáhuac Querétaro / Tec de Monterrey Qro.',
+            type: 'Privada',
+            location: 'El Marqués / Querétaro, Qro.',
+            dimensions: ['gestion', 'creativo', 'analitico', 'social'],
+            programs: 'Dirección de Empresas, Diseño Multimedia, Ing. Industrial, Mercadotecnia Estratégica y Medicina.',
+            modality: 'Escolarizada'
+          }
+        ]
+      },
+      guanajuato: {
+        regionName: 'Guanajuato',
+        institutions: [
+          {
+            name: 'Universidad de Guanajuato (UG)',
+            type: 'Pública Estatal',
+            location: 'Guanajuato / León / Irapuato / Celaya',
+            dimensions: ['analitico', 'social', 'creativo', 'gestion', 'tecnico'],
+            programs: 'Ing. en Sistemas, Mecatrónica, Medicina, Psicología, Diseño Gráfico, Arquitectura y Administración.',
+            modality: 'Escolarizada'
+          },
+          {
+            name: 'TecNM — Instituto Tecnológico de Celaya / León',
+            type: 'Pública Federal',
+            location: 'Celaya / León, Gto.',
+            dimensions: ['tecnico', 'analitico', 'gestion'],
+            programs: 'Ing. Industrial, Mecatrónica, Sistemas Computacionales, Química, Electromecánica y Gestión Empresarial.',
+            modality: 'Escolarizada'
+          },
+          {
+            name: 'Universidad Tecnológica de León (UTL) / Salamanca',
+            type: 'Pública (TSU + Ingeniería)',
+            location: 'León / Salamanca, Gto.',
+            dimensions: ['tecnico', 'analitico', 'gestion'],
+            programs: 'TSU e Ing. en Entornos Virtuales y Negocios Digitales, Mecatrónica, Mantenimiento Industrial y Logística.',
+            modality: 'Escolarizada y Despresurizada'
+          },
+          {
+            name: 'Universidad Iberoamericana León / La Salle Bajío',
+            type: 'Privada',
+            location: 'León, Gto.',
+            dimensions: ['creativo', 'gestion', 'social', 'analitico'],
+            programs: 'Diseño Industrial, Arquitectura, Comunicación, Negocios Internacionales, Psicología e Ing. de Software.',
+            modality: 'Escolarizada y Ejecutiva'
+          }
+        ]
+      },
+      puebla: {
+        regionName: 'Puebla',
+        institutions: [
+          {
+            name: 'Benemérita Universidad Autónoma de Puebla (BUAP)',
+            type: 'Pública Estatal',
+            location: 'Puebla, Pue.',
+            dimensions: ['analitico', 'social', 'creativo', 'gestion', 'tecnico'],
+            programs: 'Ciencias de la Computación, Ing. Mecatrónica, Medicina, Psicología, Diseño Gráfico, Arquitectura y Administración.',
+            modality: 'Escolarizada y Semiescolarizada'
+          },
+          {
+            name: 'TecNM — Instituto Tecnológico de Puebla (ITP)',
+            type: 'Pública Federal',
+            location: 'Puebla, Pue.',
+            dimensions: ['tecnico', 'analitico', 'gestion'],
+            programs: 'Ing. Industrial, Mecatrónica, Tecnologías de la Información, Eléctrica y Gestión Empresarial.',
+            modality: 'Escolarizada'
+          },
+          {
+            name: 'UDLAP / UPAEP / Ibero Puebla',
+            type: 'Privada',
+            location: 'San Andrés Cholula / Puebla, Pue.',
+            dimensions: ['creativo', 'gestion', 'analitico', 'social'],
+            programs: 'Diseño de Información Visual, Estrategias Financieras, Ing. en Robótica y Telecomunicaciones, Psicología y Medicina.',
+            modality: 'Escolarizada'
+          },
+          {
+            name: 'Universidad Tecnológica de Puebla (UTP)',
+            type: 'Pública (TSU + Ingeniería)',
+            location: 'Puebla, Pue.',
+            dimensions: ['tecnico', 'analitico', 'gestion'],
+            programs: 'TSU e Ing. en Mantenimiento Industrial, Desarrollo de Software, Energías Renovables y Negocios.',
+            modality: 'Escolarizada'
+          }
+        ]
+      },
+      online: {
+        regionName: 'Modalidad En Línea / Nacional',
+        institutions: [
+          {
+            name: 'UnADM — Universidad Abierta y a Distancia de México (SEP)',
+            type: 'Pública Federal (Sin colegiatura)',
+            location: 'Todo México (En línea)',
+            dimensions: ['analitico', 'gestion', 'social'],
+            programs: 'Desarrollo de Software, Telemática, Gestión y Administración de PyME, Logística y Transporte, Nutrición Aplicada y Derecho.',
+            modality: '100% En Línea'
+          },
+          {
+            name: 'UNAM SUAyED / IPN Polivirtual / UDGVirtual',
+            type: 'Públicas Autónomas',
+            location: 'Todo México (En línea)',
+            dimensions: ['social', 'gestion', 'creativo', 'analitico'],
+            programs: 'Psicología, Administración, Contaduría, Comunicación, Diseño y Comunicación Visual, Tecnologías e Información.',
+            modality: '100% En Línea / Abierta'
+          },
+          {
+            name: 'UVEG — Universidad Virtual del Estado de Guanajuato',
+            type: 'Pública Estatal',
+            location: 'Todo México (En línea)',
+            dimensions: ['gestion', 'analitico', 'social'],
+            programs: 'Ing. en Sistemas Computacionales, Gestión de Proyectos, Administración del Capital Humano, Mercadotecnia y Pedagogía.',
+            modality: '100% En Línea (Avance modular)'
+          },
+          {
+            name: 'Universidad Tecmilenio / UTEL / UVM En Línea',
+            type: 'Privadas (Flexibilidad Ejecutiva)',
+            location: 'Todo México (En línea)',
+            dimensions: ['gestion', 'analitico', 'creativo', 'social'],
+            programs: 'Licenciaturas Ejecutivas y Certificados Profesionales en Ciencia de Datos, UX/UI, Finanzas, Psicología Organizacional y Negocios.',
+            modality: '100% En Línea'
+          }
+        ]
+      }
+    };
+
+    /**
+     * Notificación tipo toast discreta
+     */
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-16', 'opacity-0');
+      }, 2800);
+    }
+
+    /**
+     * Selección de trayectoria en la portada
+     */
+    function selectProfile(profileKey) {
+      appState.profile = profileKey;
+      appState.resultPathView = profileKey;
+
+      const btnEst = document.getElementById('btn-profile-estudiante');
+      const btnReo = document.getElementById('btn-profile-reorientacion');
+      const radEst = document.getElementById('radio-estudiante');
+      const radReo = document.getElementById('radio-reorientacion');
+
+      if (profileKey === 'estudiante') {
+        btnEst.className = 'w-full text-left p-4 rounded-md border border-bosque bg-bosque-claro/50 transition-colors focus:outline-none';
+        radEst.className = 'w-4 h-4 rounded-full border-4 border-bosque bg-white';
+
+        btnReo.className = 'w-full text-left p-4 rounded-md border border-borde hover:border-zinc-400 bg-white transition-colors focus:outline-none';
+        radReo.className = 'w-4 h-4 rounded-full border border-zinc-400 bg-white';
+      } else {
+        btnReo.className = 'w-full text-left p-4 rounded-md border border-bosque bg-bosque-claro/50 transition-colors focus:outline-none';
+        radReo.className = 'w-4 h-4 rounded-full border-4 border-bosque bg-white';
+
+        btnEst.className = 'w-full text-left p-4 rounded-md border border-borde hover:border-zinc-400 bg-white transition-colors focus:outline-none';
+        radEst.className = 'w-4 h-4 rounded-full border border-zinc-400 bg-white';
+      }
+    }
+
+    /**
+     * Actualiza la región elegida y limpia mensaje de validación si estaba activo
+     */
+    function updateRegion(regionKey) {
+      appState.region = regionKey;
+      const selectEl = document.getElementById('regionSelect');
+      const msgEl = document.getElementById('regionValidationMsg');
+
+      if (regionKey) {
+        selectEl.classList.remove('border-terracota');
+        selectEl.classList.add('border-borde');
+        msgEl.classList.add('hidden');
+      }
+    }
+
+    /**
+     * Controla el cambio de vistas principales
+     */
+    function showScreen(screenId) {
+      ['screen-home', 'screen-quiz', 'screen-results'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(screenId).classList.remove('hidden');
+
+      const headerBtn = document.getElementById('headerRestartBtn');
+      if (screenId === 'screen-home') {
+        headerBtn.classList.add('hidden');
+      } else {
+        headerBtn.classList.remove('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Valida que se haya elegido región e inicia el cuestionario de 19 preguntas
+     */
+    function startQuiz() {
+      const selectEl = document.getElementById('regionSelect');
+      const msgEl = document.getElementById('regionValidationMsg');
+      const wrapperEl = document.getElementById('regionFieldWrapper');
+
+      if (!appState.region || !REGIONAL_OFFER[appState.region]) {
+        selectEl.classList.remove('border-borde');
+        selectEl.classList.add('border-terracota');
+        msgEl.classList.remove('hidden');
+        wrapperEl.classList.remove('shake-subtle');
+        void wrapperEl.offsetWidth;
+        wrapperEl.classList.add('shake-subtle');
+        selectEl.focus();
+        return;
+      }
+
+      clearTimeout(appState.advanceTimer);
+      const bank = getActiveQuestionBank();
+      appState.currentQuestionIndex = 0;
+      appState.answers = new Array(bank.length).fill(null);
+      renderQuestion();
+      showScreen('screen-quiz');
+    }
+
+    /**
+     * Reinicia la evaluación manteniendo el selector de región limpio o como el usuario prefiera
+     */
+    function resetToHome() {
+      clearTimeout(appState.advanceTimer);
+      appState.currentQuestionIndex = 0;
+      appState.answers = new Array(19).fill(null);
+      showScreen('screen-home');
+    }
+
+    /**
+     * Renderiza el reactivo actual
+     */
+    function renderQuestion() {
+      const bank = getActiveQuestionBank();
+      const idx = appState.currentQuestionIndex;
+      const total = bank.length;
+      const question = bank[idx];
+
+      const progressPercent = Math.round(((idx + 1) / total) * 100);
+      document.getElementById('quizProgressText').textContent = `Pregunta ${idx + 1} de ${total}`;
+      document.getElementById('quizPercentText').textContent = `${progressPercent}%`;
+      document.getElementById('quizProgressBar').style.width = `${progressPercent}%`;
+
+      const card = document.getElementById('questionCard');
+      card.classList.remove('fade-in');
+      void card.offsetWidth;
+      card.classList.add('fade-in');
+
+      document.getElementById('questionDimensionTag').textContent = question.tag;
+      document.getElementById('questionBankLabel').textContent =
+        appState.profile === 'reorientacion' ? 'Cambio de rumbo' : 'Primera carrera';
+      document.getElementById('questionTitle').textContent = question.title;
+      document.getElementById('questionContext').textContent = question.context;
+
+      const optionsContainer = document.getElementById('answerOptions');
+      const savedOptionIndex = appState.answers[idx];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      optionsContainer.innerHTML = question.options.map((opt, optIdx) => {
+        const isSelected = savedOptionIndex === optIdx;
+        const containerClass = isSelected
+          ? 'border-bosque bg-bosque-claro/60 text-tinta'
+          : 'border-borde hover:border-zinc-400 hover:bg-papel text-tinta bg-white';
+        const badgeClass = isSelected
+          ? 'bg-bosque text-white border-bosque'
+          : 'bg-papel text-pizarra border-borde group-hover:border-zinc-400 group-hover:text-tinta';
+
+        return `
+          <button type="button" onclick="selectAnswer(${optIdx})"
+            class="group w-full text-left p-4 rounded-md border transition-colors flex items-start gap-3.5 focus:outline-none ${containerClass}">
+            <span class="w-7 h-7 rounded border text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 transition-colors ${badgeClass}">
+              ${letters[optIdx] || (optIdx + 1)}
+            </span>
+            <span class="font-medium text-sm leading-relaxed">${opt.text}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('prevQuestionBtn').disabled = (idx === 0);
+    }
+
+    /**
+     * Registra la opción y avanza al siguiente reactivo
+     */
+    function selectAnswer(optionIndex) {
+      clearTimeout(appState.advanceTimer);
+      const bank = getActiveQuestionBank();
+      appState.answers[appState.currentQuestionIndex] = optionIndex;
+
+      renderQuestion();
+
+      appState.advanceTimer = setTimeout(() => {
+        if (appState.currentQuestionIndex < bank.length - 1) {
+          appState.currentQuestionIndex++;
+          renderQuestion();
+        } else {
+          calculateAndRenderResults();
+          showScreen('screen-results');
+        }
+      }, 210);
+    }
+
+    /**
+     * Regresa al reactivo anterior
+     */
+    function prevQuestion() {
+      clearTimeout(appState.advanceTimer);
+      if (appState.currentQuestionIndex > 0) {
+        appState.currentQuestionIndex--;
+        renderQuestion();
+      }
+    }
+
+    /**
+     * Calcula los porcentajes normalizados de las 5 dimensiones
+     */
+    function computeDimensionScores() {
+      const bank = getActiveQuestionBank();
+      const rawTotals = { analitico: 0, gestion: 0, creativo: 0, social: 0, tecnico: 0 };
+      const maxTotals = { analitico: 0, gestion: 0, creativo: 0, social: 0, tecnico: 0 };
+
+      bank.forEach((q, idx) => {
+        Object.keys(DIMENSIONS).forEach(dimKey => {
+          const maxForQuestionInDim = Math.max(...q.options.map(o => o.weights[dimKey] || 0));
+          maxTotals[dimKey] += maxForQuestionInDim;
+        });
+
+        const chosenIdx = appState.answers[idx];
+        if (chosenIdx !== null && q.options[chosenIdx]) {
+          const chosenWeights = q.options[chosenIdx].weights;
+          Object.keys(chosenWeights).forEach(dimKey => {
+            rawTotals[dimKey] += chosenWeights[dimKey];
+          });
+        }
+      });
+
+      const results = Object.keys(DIMENSIONS).map(key => {
+        const raw = rawTotals[key];
+        const max = maxTotals[key] || 1;
+        const percentage = Math.min(100, Math.max(0, Math.round((raw / max) * 100)));
+        return {
+          ...DIMENSIONS[key],
+          raw,
+          max,
+          percentage
+        };
+      });
+
+      results.sort((a, b) => b.percentage - a.percentage);
+      return results;
+    }
+
+    /**
+     * Construye y renderiza la vista de diagnóstico ejecutivo
+     */
+    function calculateAndRenderResults() {
+      const sortedDimensions = computeDimensionScores();
+      window.latestSortedDimensions = sortedDimensions;
+      appState.resultPathView = appState.profile;
+
+      const primary = sortedDimensions[0];
+      const secondary = sortedDimensions[1];
+
+      // 1. Encabezado Ejecutivo
+      document.getElementById('primaryAreaTitle').textContent = primary.name;
+      document.getElementById('secondaryAreaSubtitle').textContent = `Complemento secundario: ${secondary.name} (${secondary.percentage}%)`;
+      document.getElementById('primaryAreaDescription').textContent = primary.description;
+      document.getElementById('idealEnvironmentText').textContent = primary.environment;
+      document.getElementById('resultModeBadge').textContent =
+        appState.profile === 'estudiante'
+          ? 'Trayectoria: Primera carrera (19 reactivos)'
+          : 'Trayectoria: Cambio de rumbo (19 reactivos)';
+
+      // 2. Barras Horizontales Sobrias
+      const chartContainer = document.getElementById('dimensionsChart');
+      chartContainer.innerHTML = sortedDimensions.map((dim, index) => {
+        const isTop = index === 0;
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-tinta">${dim.name}</span>
+                ${isTop ? '<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-bosque-claro text-bosque">Dominante</span>' : ''}
+              </div>
+              <span class="font-bold text-tinta tabular-nums">${dim.percentage}%</span>
+            </div>
+            <div class="w-full h-2 bg-zinc-100 overflow-hidden">
+              <div class="h-full ${dim.barColor} transition-all duration-700" style="width: ${dim.percentage}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 3. Fortalezas Clave
+      const combinedStrengths = [
+        ...primary.strengths.slice(0, 3),
+        secondary.strengths[0]
+      ];
+      document.getElementById('strengthsList').innerHTML = combinedStrengths.map(str => `
+        <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tinta leading-relaxed">
+          <span class="text-bosque font-bold shrink-0 mt-0.5">—</span>
+          <span>${str}</span>
+        </li>
+      `).join('');
+
+      // 4. Rutas y Directorio Regional
+      updateResultPathTabs();
+      renderRecommendedCareers();
+
+      document.getElementById('resultRegionSelect').value = appState.region;
+      renderRegionalInstitutions();
+    }
+
+    /**
+     * Alterna la vista de rutas recomendadas en resultados
+     */
+    function switchResultPathView(viewKey) {
+      appState.resultPathView = viewKey;
+      updateResultPathTabs();
+      renderRecommendedCareers();
+    }
+
+    function updateResultPathTabs() {
+      const tabEst = document.getElementById('tab-res-estudiante');
+      const tabReo = document.getElementById('tab-res-reorientacion');
+
+      if (appState.resultPathView === 'estudiante') {
+        tabEst.className = 'px-3 py-1.5 rounded text-xs font-semibold transition-colors bg-white text-tinta border border-borde';
+        tabReo.className = 'px-3 py-1.5 rounded text-xs font-semibold transition-colors text-pizarra hover:text-tinta border border-transparent';
+      } else {
+        tabReo.className = 'px-3 py-1.5 rounded text-xs font-semibold transition-colors bg-white text-tinta border border-borde';
+        tabEst.className = 'px-3 py-1.5 rounded text-xs font-semibold transition-colors text-pizarra hover:text-tinta border border-transparent';
+      }
+    }
+
+    /**
+     * Renderiza las carreras o rutas de reconversión
+     */
+    function renderRecommendedCareers() {
+      const sorted = window.latestSortedDimensions || computeDimensionScores();
+      const primary = sorted[0];
+      const secondary = sorted[1];
+
+      const isStudentView = appState.resultPathView === 'estudiante';
+      document.getElementById('recommendedPathsTitle').textContent = isStudentView
+        ? 'Carreras universitarias y técnicas sugeridas'
+        : 'Rutas de reconversión, certificaciones y formación ejecutiva';
+      document.getElementById('recommendedPathsSubtitle').textContent = isStudentView
+        ? `Programas acordes a la combinación ${primary.shortName} + ${secondary.shortName}`
+        : `Alternativas para capitalizar tu perfil ${primary.shortName} en una nueva etapa`;
+
+      const primaryList = isStudentView ? primary.studentCareers : primary.reorientCareers;
+      const secondaryList = isStudentView ? secondary.studentCareers : secondary.reorientCareers;
+
+      const careersToShow = [
+        ...primaryList.map(c => ({ ...c, matchType: 'Afinidad principal', badgeStyle: primary.badgeStyle })),
+        ...secondaryList.slice(0, 2).map(c => ({ ...c, matchType: 'Complemento', badgeStyle: secondary.badgeStyle }))
+      ];
+
+      document.getElementById('recommendedCareersGrid').innerHTML = careersToShow.map(item => `
+        <div class="p-5 rounded-md border border-borde bg-papel/50 hover:bg-white transition-colors flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded border ${item.badgeStyle}">
+                ${item.area}
+              </span>
+              <span class="text-[11px] font-medium text-pizarra">${item.matchType}</span>
+            </div>
+            <h3 class="font-semibold text-tinta text-sm sm:text-base leading-snug mb-1.5">${item.title}</h3>
+            <p class="text-xs text-pizarra leading-relaxed">${item.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * Cambia la región consultada desde la vista de resultados
+     */
+    function changeResultRegion(newRegion) {
+      appState.region = newRegion;
+      document.getElementById('regionSelect').value = newRegion;
+      renderRegionalInstitutions();
+      showToast(`Oferta actualizada: ${REGIONAL_OFFER[newRegion].regionName}`);
+    }
+
+    /**
+     * Renderiza el directorio regional ordenado por pertinencia
+     */
+    function renderRegionalInstitutions() {
+      const regionData = REGIONAL_OFFER[appState.region] || REGIONAL_OFFER.online;
+      const sorted = window.latestSortedDimensions || computeDimensionScores();
+      const topDimId = sorted[0].id;
+      const secondDimId = sorted[1].id;
+
+      const scoredInstitutions = regionData.institutions.map(inst => {
+        let relevance = 0;
+        if (inst.dimensions.includes(topDimId)) relevance += 2;
+        if (inst.dimensions.includes(secondDimId)) relevance += 1;
+        return { ...inst, relevance };
+      }).sort((a, b) => b.relevance - a.relevance);
+
+      document.getElementById('regionalInstitutionsGrid').innerHTML = scoredInstitutions.map(inst => {
+        const isPublic = inst.type.toLowerCase().includes('pública');
+        const typeBadge = isPublic
+          ? 'bg-bosque-claro text-bosque border-bosque/20'
+          : 'bg-zinc-100 text-zinc-800 border-zinc-300';
+
+        return `
+          <div class="p-5 rounded-md border border-borde bg-white flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded border ${typeBadge}">
+                  ${inst.type}
+                </span>
+                <span class="text-xs text-pizarra">
+                  ${inst.location}
+                </span>
+              </div>
+              <h3 class="font-semibold text-tinta text-base mb-2 leading-snug">${inst.name}</h3>
+              <p class="text-xs text-pizarra leading-relaxed mb-4">
+                <strong class="text-tinta font-semibold">Áreas afines:</strong> ${inst.programs}
+              </p>
+            </div>
+            <div class="pt-3 border-t border-borde flex items-center justify-between text-xs text-pizarra">
+              <span>Modalidad: <strong class="text-tinta font-medium">${inst.modality}</strong></span>
+              ${inst.relevance >= 2 ? '<span class="text-bosque font-semibold">Alta afinidad</span>' : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Genera reporte en texto plano
+     */
+    function buildSummaryText() {
+      const sorted = window.latestSortedDimensions || computeDimensionScores();
+      const primary = sorted[0];
+      const secondary = sorted[1];
+      const regionData = REGIONAL_OFFER[appState.region] || REGIONAL_OFFER.online;
+      const isStudent = appState.profile === 'estudiante';
+
+      const dimsText = sorted.map(d => `- ${d.name}: ${d.percentage}%`).join('\n');
+      const careersList = isStudent ? primary.studentCareers : primary.reorientCareers;
+      const careersText = careersList.map(c => `- ${c.title} (${c.area})`).join('\n');
+      const instText = regionData.institutions.map(i => `- ${i.name} [${i.type}]: ${i.programs}`).join('\n');
+
+      return `====================================================
+TU NORTE, TU FUTURO — REPORTE DE ORIENTACIÓN
+Donde tus habilidades encuentran dirección real
+====================================================
+Trayectoria evaluada: ${isStudent ? 'Primera carrera (19 reactivos)' : 'Cambio de rumbo (19 reactivos)'}
+Región consultada: ${regionData.regionName}
+
+DIMENSIÓN DOMINANTE: ${primary.name} (${primary.percentage}%)
+COMPLEMENTO SECUNDARIO: ${secondary.name} (${secondary.percentage}%)
+
+DISTRIBUCIÓN DE AFINIDAD:
+${dimsText}
+
+FORTALEZAS CLAVE:
+${primary.strengths.map(s => `* ${s}`).join('\n')}
+
+RUTAS FORMATIVAS SUGERIDAS:
+${careersText}
+
+OFERTA EDUCATIVA EN ${regionData.regionName.toUpperCase()}:
+${instText}
+====================================================`;
+    }
+
+    /**
+     * Copia el diagnóstico al portapapeles
+     */
+    function copyResultsSummary() {
+      const text = buildSummaryText();
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast('Diagnóstico copiado al portapapeles');
+      } catch (err) {
+        showToast('No fue posible copiar automáticamente. Utiliza la descarga.');
+      }
+
+      document.body.removeChild(textArea);
+    }
+
+    /**
+     * Descarga el reporte en formato .txt
+     */
+    function downloadResultsFile() {
+      const text = buildSummaryText();
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Tu-Norte-Tu-Futuro-Diagnostico.txt';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('Descargando reporte (.txt)');
+    }
+  </script>
+</body>
+</html>
